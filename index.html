@@ -5042,7 +5042,11 @@ const contextGeo=new T.BufferGeometry();contextGeo.setAttribute('position',new T
 const deck=slab(target,floorH,.16,floorMat,room);slab(target,floorH+ceilingH,.18,sand,ceiling);
 const fit=sceneGroup();room.add(fit);fit.position.set(0,floorH+.16,0);fit.rotation.y=-.89;
 box(fit,0,1.9,0,12,3.8,6,sand);for(let x of [-4,-1,2,5])box(fit,x,1.15,3.04,1.45,2.3,.07,metal);
-for(let x of [-16,-10,-4,2,8,14])for(let z of [-7,7]){box(fit,x,.39,z,.65,.75,.6,dark);box(fit,x,.78,z,3.4,.12,1.55,wood);for(let dx of [-.83,.83]){box(fit,x+dx,1.09,z,1,.54,.08,dark);box(fit,x+dx,.46,z+1.15,.57,.13,.58,metal);box(fit,x+dx,.74,z+1.41,.57,.56,.10,dark)}}
+const officeBenches=[];
+for(const z of [-10.9,-6.6,7.1])for(const x of [-19,-13.4,-7.8,-2.2,3.4,9,14.6])officeBenches.push([x,z]);
+officeBenches.push([-24,-5.7],[-24,4.0]);
+const secondCore={x:11.8,z:0,w:6.8,d:5.8};
+for(const [x,z] of officeBenches){box(fit,x,.39,z,.65,.75,.6,dark);box(fit,x,.78,z,3.4,.12,1.55,wood);for(let dx of [-.83,.83]){box(fit,x+dx,1.09,z,1,.54,.08,dark);box(fit,x+dx,.46,z+1.15,.57,.13,.58,metal);box(fit,x+dx,.74,z+1.41,.57,.56,.10,dark)}}
 for(let z of [-3,3]){box(fit,-18,1.45,z,7,2.9,.05,glass).castShadow=false;box(fit,-18,2.92,z,7,.08,.08,metal)}box(fit,-18,.75,0,4.8,.18,1.8,wood);
 for(let x of [-15,0,15])box(fit,x,3.68,6,3.2,.07,.12,light);
 for(let i=0;i<target.length;i++){const [x,n]=target[i],[xx,nn]=target[(i+1)%target.length],l=Math.hypot(xx-x,nn-n);const pane=box(room,(x+xx)/2,floorH+2.05,-(n+nn)/2,l,4.1,.065,glass);pane.rotation.y=-Math.atan2(n-nn,xx-x);pane.castShadow=false;for(let j=0;j<Math.ceil(l/2.8);j++){let f=j/Math.ceil(l/2.8);box(room,x+(xx-x)*f,floorH+2.07,-n-(nn-n)*f,.14,4.15,.14,metal)}}
@@ -5171,11 +5175,11 @@ const interiorObstacles = [];
   for(let b=z+.08;b<z+d;b+=.22)region(x,b,w,.019,'rgba(35,40,37,.24)');
  }
  carpet(-21.9,-3.25,8,6.5,'#63615a');carpet(18.1,-4.1,8.8,6.9,'#817669');
- for(const z of [-7,7])carpet(-19,z-2.15,35.7,4.8,'#696e68');
+ carpet(-21,-12.45,37.8,8.05,'#646d68');carpet(-21,5.5,37.8,4.2,'#696e68');
  for(let z=-3.9;z<4;z+=.9)for(let x=-7.5;x<7.5;x+=1.8)
   region(x,z,1.785,.89,['#a89c88','#b5a894','#a79d8e'][Math.floor(random()*3)]);
  function contact(x,z,w,d){region(x-w/2,z-d/2,w,d,'rgba(35,29,24,.23)')}
- for(let x of [-16,-10,-4,2,8,14])for(let z of [-7,7])contact(x,z,3.45,1.65);
+ for(const [x,z] of officeBenches)contact(x,z,3.45,1.65);
  contact(-18,0,4.8,1.85);contact(0,0,12.2,6.2);
  for(let i=0;i<21000;i++){
   paint.fillStyle=random()>.5?'rgba(255,249,225,.11)':'rgba(48,37,29,.10)';
@@ -5260,6 +5264,26 @@ const interiorObstacles = [];
  tableAt(24.4,-10.25,4.35,1.55);
  for(const dx of [-1.55,-.52,.52,1.55])for(const side of [-1,1])seat(24.4+dx,-10.25+side*1.19,side);
  tex.needsUpdate=true;
+ // A second full-height service core and the reception counter facing the lounge.
+ const {x:cx,z:cz,w:cw,d:cd}=secondCore;
+ part(cx,1.95,cz,cw,3.9,cd,finish.ivory);
+ part(cx,3.92,cz,cw+.08,.08,cd+.08,finish.nearBlack);
+ for(const dx of [-1.65,1.65]){
+  part(cx+dx,1.15,cd/2+.04,1.42,2.3,.08,finish.bronze);
+  part(cx+dx,1.15,cd/2+.09,.025,2.3,.025,finish.nearBlack);
+ }
+ interiorObstacles.push([cx,cz,cw,cd]);
+ part(18.3,.51,4.9,4.1,1.02,.9,finish.veneer);
+ part(18.3,1.055,4.9,4.18,.07,.98,finish.ivory);
+ part(16.65,.51,5.52,.8,1.02,1.22,finish.veneer);
+ part(18.75,1.23,4.93,.60,.32,.07,finish.nearBlack);
+ interiorObstacles.push([18.3,4.9,4.18,1.0],[16.65,5.52,.8,1.22]);
+ // Compact four-person room at the far corner beside the private offices.
+ const farX=-26.65,sharedX=-23,entryZ=11.65;
+ sideWall(farX,entryZ,windowEdge(farX,false)-.12);
+ divider((farX+sharedX-1.18)/2,entryZ,sharedX-farX-1.18,.08,true);
+ tableAt(-24.84,14.45,1.6,.83);
+ for(const dx of [-.47,.47])for(const side of [-1,1])seat(-24.84+dx,14.45+side*.76,side);
  // Lift lobby, oak wall lining, and a stone coping read from above.
  part(0,3.82,0,12.15,.13,6.12,finish.nearBlack);
  part(0,3.895,0,11.72,.035,5.75,finish.veneer);
@@ -5291,7 +5315,7 @@ const interiorObstacles = [];
  part(-18,.865,0,3.3,.025,.36,finish.veneer);
  for(const x of [-19.5,-18,-16.5])part(x,.89,-.42,.32,.023,.24,finish.paper);
  // Workstations: partitions, screens, keyboards and document trays.
- for(let x of [-16,-10,-4,2,8,14])for(let z of [-7,7]){
+ for(const [x,z] of officeBenches){
   part(x,1,z-.62,3.22,.39,.07,finish.felt);
   for(let dx of [-.83,.83]){
    part(x+dx,1.1,z+.048,.91,.43,.018,finish.nearBlack);
@@ -5381,7 +5405,7 @@ const interiorObstacles = [];
  function add(list,x,y,z,w,h,d){
   matrix.position.set(x,y,z);matrix.scale.set(w,h,d);matrix.updateMatrix();list.push(matrix.matrix.clone());
  }
- for(let x of [-16,-10,-4,2,8,14])for(let z of [-7,7])for(const offset of [-.83,.83]){
+ for(const [x,z] of officeBenches)for(const offset of [-.83,.83]){
   const cx=x+offset;
   add(bases,cx,.23,z+1.15,.10,.42,.10);add(bases,cx,.055,z+1.15,.49,.05,.11);add(bases,cx,.055,z+1.15,.11,.05,.49);
   add(arms,cx,.94,z-.052,.09,.19,.07);
@@ -5408,7 +5432,7 @@ function walkable(x,z){
  if(Math.abs(l.x)<6.28&&Math.abs(l.z)<3.34)return false;
  if(Math.abs(l.x+18)<2.72&&Math.abs(l.z)<1.2)return false;
  if(Math.abs(l.x+18)<3.76&&Math.abs(Math.abs(l.z)-3)<.24)return false;
- for(const deskX of [-16,-10,-4,2,8,14])for(const deskZ of [-7,7]){
+ for(const [deskX,deskZ] of officeBenches){
   if(Math.abs(l.x-deskX)<1.95&&l.z>deskZ-1.02&&l.z<deskZ+1.73)return false;
  }
  return true;
@@ -5575,7 +5599,7 @@ applyProject.onclick=async()=>{
 clearProject.onclick=async()=>{++installJob;clearInstalled();change('cut');projectStatus.textContent='시연 모델로 복귀했습니다.';try{await cacheProject('delete')}catch{projectStatus.textContent+=' 로컬 저장본 삭제를 확인하지 못했습니다.'}};
 showScope.onchange=()=>{cutProject();camera()};
 
-const reviewVersion='319713097be2';
+const reviewVersion='59a007fd48ac';
 function readView(){
  return {presentation:atelierActive,note:reviewNote.value.trim().slice(0,500),v:reviewVersion,project:installation?.id||null,mode,eye:eye.toArray(),focus:focus.toArray(),yaw,pitch,radius,seated,time:time.value,date:date.value}
 }
@@ -15344,11 +15368,18 @@ function prepareLux(){
  if(luxGrid)return;
  const outline=target.map(([x,n])=>[x,-n]),walls=luxEdges(outline);
  const core=luxEdges([[-6,-3],[6,-3],[6,3],[-6,3]].map(([x,z])=>{const pt=fit.localToWorld(V(x,0,z));return [pt.x,pt.z]}));
+ const cores=core.length?[core]:[];
+ if(activeSite.id==='one-ifc'){
+  const {x,z,w,d}=secondCore;
+  cores.push(luxEdges([[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>{
+   const p=fit.localToWorld(V(x+a*w/2,0,z+b*d/2));return [p.x,p.z];
+  })));
+ }
  const towers=buildings.filter(([name,h])=>name!=='One IFC'&&h>luxHeight).map(([,h,p])=>({rise:h-luxHeight,edges:luxEdges(p.map(([x,n])=>[x,-n]))}));
  const head=floorH+4.1-luxHeight;
  function opening(x,z,dx,dz){
   const exit=luxHit(x,z,dx,dz,walls);
-  if(!Number.isFinite(exit)||luxHit(x,z,dx,dz,core)<exit)return [0,0];
+  if(!Number.isFinite(exit)||cores.some(edges=>luxHit(x,z,dx,dz,edges)<exit))return [0,0];
   let skyline=0;
   for(const tower of towers){const d=luxHit(x,z,dx,dz,tower.edges);if(d>exit)skyline=Math.max(skyline,tower.rise/d)}
   return [skyline,head/exit];
@@ -15358,7 +15389,7 @@ function prepareLux(){
  const rgba=new Uint8Array(w*h*4),texture=new T.DataTexture(rgba,w,h);
  texture.magFilter=texture.minFilter=T.NearestFilter;
  const shape=new T.Shape(outline.map(([x,z])=>new T.Vector2(x,-z)));
- shape.holes.push(new T.Path(core.map(([x,z])=>new T.Vector2(x,-z))));
+ for(const edges of cores)shape.holes.push(new T.Path(edges.map(([x,z])=>new T.Vector2(x,-z))));
  const geo=new T.ShapeGeometry(shape);geo.rotateX(-Math.PI/2);
  const pos=geo.attributes.position,uv=geo.attributes.uv;
  for(let i=0;i<uv.count;i++)uv.setXY(i,(pos.getX(i)-minX)/(w*cell),(pos.getZ(i)-minZ)/(h*cell));
@@ -15397,7 +15428,7 @@ function prepareLux(){
  const points=[],lookup=new Float32Array(w*h).fill(NaN);
  for(let j=0;j<h;j++)for(let i=0;i<w;i++){
   const x=minX+(i+.5)*cell,z=minZ+(j+.5)*cell;
-  if(!luxInside(x,z,walls)||luxInside(x,z,core))continue;
+  if(!luxInside(x,z,walls)||cores.some(edges=>luxInside(x,z,edges)))continue;
   let sky=0;
   // Under an isotropic sky the horizontal irradiance between elevation
   // limits is proportional to sin²(upper) - sin²(lower).
@@ -15414,7 +15445,7 @@ function prepareLux(){
  for(const p of points){source[p.index]=p.index;queue[tail++]=p.index}
  function extend(i,from){if(source[i]===-1){source[i]=source[from];queue[tail++]=i}}
  for(let k=0;k<tail;k++){const j=queue[k];if(j%w)extend(j-1,j);if(j%w<w-1)extend(j+1,j);if(j>=w)extend(j-w,j);if(j+w<w*h)extend(j+w,j)}
- luxGrid={half,minX,minZ,w,h,rgba,texture,opening,points,lookup,source,walls,core};luxMesh.visible=false;
+ luxGrid={half,minX,minZ,w,h,rgba,texture,opening,points,lookup,source,walls,core,cores};luxMesh.visible=false;
 }
 function luxUpdate(){
  luxButton.hidden=mode==='city'||!!installation;
@@ -15482,7 +15513,7 @@ async function fetchLux(day){
  }
 }
 function showLuxPoint(p){
- const g=luxGrid;if(!luxInside(p.x,p.z,g.walls)||luxInside(p.x,p.z,g.core))return;
+ const g=luxGrid;if(!luxInside(p.x,p.z,g.walls)||g.cores.some(edges=>luxInside(p.x,p.z,edges)))return;
  if(luxDisplay.value==='grid'){
   const half=g.half,i=half.index(p.x,p.z);luxReading=p;
   luxPoint.textContent=half.count[i]?'선택 칸 평균 '+Math.round(half.sum[i]/half.count[i]).toLocaleString()+' lx · 계산점 '+half.count[i]+'개':'선택 칸에 계산점이 없습니다.';
