@@ -5044,9 +5044,8 @@ const fit=sceneGroup();room.add(fit);fit.position.set(0,floorH+.16,0);fit.rotati
 box(fit,0,1.9,0,12,3.8,6,sand);for(let x of [-4,-1,2,5])box(fit,x,1.15,3.04,1.45,2.3,.07,metal);
 const officeBenches=[];
 for(const z of [-10.9,-6.6,7.1])for(const x of [-19,-13.4,-7.8,-2.2,3.4,9,14.6])officeBenches.push([x,z]);
-officeBenches.push([-24,-5.7],[-24,4.0]);
+officeBenches.push([-24,-5.7],[-24,4.0],[21.3,-10.9],[21.3,-6.6]);
 const secondCore={x:11.8,z:0,w:6.8,d:5.8};
-for(const [x,z] of officeBenches){box(fit,x,.39,z,.65,.75,.6,dark);box(fit,x,.78,z,3.4,.12,1.55,wood);for(let dx of [-.83,.83]){box(fit,x+dx,1.09,z,1,.54,.08,dark);box(fit,x+dx,.46,z+1.15,.57,.13,.58,metal);box(fit,x+dx,.74,z+1.41,.57,.56,.10,dark)}}
 for(let z of [-3,3]){box(fit,-18,1.45,z,7,2.9,.05,glass).castShadow=false;box(fit,-18,2.92,z,7,.08,.08,metal)}box(fit,-18,.75,0,4.8,.18,1.8,wood);
 for(let x of [-15,0,15])box(fit,x,3.68,6,3.2,.07,.12,light);
 for(let i=0;i<target.length;i++){const [x,n]=target[i],[xx,nn]=target[(i+1)%target.length],l=Math.hypot(xx-x,nn-n);const pane=box(room,(x+xx)/2,floorH+2.05,-(n+nn)/2,l,4.1,.065,glass);pane.rotation.y=-Math.atan2(n-nn,xx-x);pane.castShadow=false;for(let j=0;j<Math.ceil(l/2.8);j++){let f=j/Math.ceil(l/2.8);box(room,x+(xx-x)*f,floorH+2.07,-n-(nn-n)*f,.14,4.15,.14,metal)}}
@@ -5175,7 +5174,7 @@ const interiorObstacles = [];
   for(let b=z+.08;b<z+d;b+=.22)region(x,b,w,.019,'rgba(35,40,37,.24)');
  }
  carpet(-21.9,-3.25,8,6.5,'#63615a');carpet(18.1,-4.1,8.8,6.9,'#817669');
- carpet(-21,-12.45,37.8,8.05,'#646d68');carpet(-21,5.5,37.8,4.2,'#696e68');
+ carpet(-21,-12.45,45.4,8.05,'#646d68');carpet(-21,5.5,37.8,4.2,'#696e68');
  for(let z=-3.9;z<4;z+=.9)for(let x=-7.5;x<7.5;x+=1.8)
   region(x,z,1.785,.89,['#a89c88','#b5a894','#a79d8e'][Math.floor(random()*3)]);
  function contact(x,z,w,d){region(x-w/2,z-d/2,w,d,'rgba(35,29,24,.23)')}
@@ -5194,7 +5193,7 @@ const interiorObstacles = [];
   const g=layer.getContext('2d'),swatch=document.createElement('canvas');swatch.width=216;swatch.height=144;
   swatch.getContext('2d').drawImage(t.image,0,0,216,144);
   g.fillStyle=g.createPattern(swatch,'repeat');g.fillRect(0,0,tile.width,tile.height);
-  for(const [x,z,w,d] of [[-21.9,-3.25,8,6.5],[18.1,-4.1,8.8,6.9],[-19,-9.15,35.7,4.8],[-19,4.85,35.7,4.8],[-7.5,-3.9,15.1,8.2]])g.clearRect(X(x),Z(z),w*metre,d*metre);
+  for(const [x,z,w,d] of [[-21.9,-3.25,8,6.5],[18.1,-4.1,8.8,6.9],[-21,-12.45,45.4,8.05],[26.3,-13.85,5.1,7.95],[-19,4.85,35.7,4.8],[-7.5,-3.9,15.1,8.2]])g.clearRect(X(x),Z(z),w*metre,d*metre);
   paint.save();paint.globalCompositeOperation='multiply';paint.globalAlpha=.62;paint.drawImage(layer,0,0);paint.restore();tex.needsUpdate=true;camera();
  });
  albedo.encoding=T.sRGBEncoding;
@@ -5255,19 +5254,35 @@ const interiorObstacles = [];
   if(meeting){for(const dx of [-1.1,0,1.1])for(const side of [-1,1])seat(cx+dx,cz+side*1.03,side)}
   else{seat(cx,cz+.78,1);seat(cx,cz-.89,-1);part(cx,.99,cz,.55,.31,.06,finish.nearBlack)}
  }
- // Enclosed team meeting room on the opposite corner, with a door facing the lounge.
- const left=19.6,right=29,near=-6;
- sideWall(left,near,windowEdge(left,true)+.08);
- sideWall(right,near,windowEdge(right,true)+.08);
- divider((left+right-1.5)/2,near,right-left-1.5,.09,true);
- carpet(left+.1,-13.65,right-left-.2,7.55,'#7b7065');
- tableAt(24.4,-10.25,4.35,1.55);
- for(const dx of [-1.55,-.52,.52,1.55])for(const side of [-1,1])seat(24.4+dx,-10.25+side*1.19,side);
+ // Six-seat meeting room follows the east curtain wall. Leave a side entry from the office.
+ const meetingX=26.25,glassEnd=windowEdge(meetingX,true)+.08;
+ for(const [start,end] of [[glassEnd,-8.9],[-7.3,-5.85]])
+  divider(meetingX,(start+end)/2,.08,end-start,true);
+ divider(28.85,-5.85,5.2,.08,true);
+ carpet(meetingX+.05,-13.85,5.1,7.95,'#7b7065');
+ tableAt(28.85,-10,1.35,3.35);
+ for(const dz of [-1.08,0,1.08])for(const side of [-1,1]){
+  const x=28.85+side*1.02,z=-10+dz;
+  part(x,.46,z,.57,.13,.58,finish.fabric);
+  part(x+side*.24,.72,z,.08,.47,.58,finish.fabric);
+  part(x,.23,z,.11,.45,.11,finish.bronze);
+  interiorObstacles.push([x,z,.57,.58]);
+ }
  tex.needsUpdate=true;
  // A second full-height service core and the reception counter facing the lounge.
  const {x:cx,z:cz,w:cw,d:cd}=secondCore;
- part(cx,1.95,cz,cw,3.9,cd,finish.ivory);
- part(cx,3.92,cz,cw+.08,.08,cd+.08,finish.nearBlack);
+ part(cx,1.95,cz,cw,3.9,cd,finish.veneer);
+ part(cx,3.92,cz,cw+.08,.08,cd+.08,finish.timber);
+ for(const side of [-1,1]){
+  const face=cz+side*(cd/2+.025);
+  for(let offset=-cw/2+.08;offset<cw/2;offset+=.18){
+   if(side>0 && Math.abs(Math.abs(offset)-1.65)<.77)continue;
+   part(cx+offset,1.88,face,.075,3.68,.055,finish.oak);
+  }
+  for(let offset=-cd/2+.08;offset<cd/2;offset+=.18)
+   part(cx+side*(cw/2+.025),1.88,cz+offset,.055,3.68,.075,finish.oak);
+  part(cx,3.77,face,cw,.038,.07,finish.line);
+ }
  for(const dx of [-1.65,1.65]){
   part(cx+dx,1.15,cd/2+.04,1.42,2.3,.08,finish.bronze);
   part(cx+dx,1.15,cd/2+.09,.025,2.3,.025,finish.nearBlack);
@@ -5314,13 +5329,27 @@ const interiorObstacles = [];
  }
  part(-18,.865,0,3.3,.025,.36,finish.veneer);
  for(const x of [-19.5,-18,-16.5])part(x,.89,-.42,.32,.023,.24,finish.paper);
- // Workstations: partitions, screens, keyboards and document trays.
+ // Four individual tops share a low central screen. Chairs and displays face across it.
+ const laminate=mat(0xeceae3,{roughness:.55}), upholstery=mat(0x33383a,{roughness:.91});
  for(const [x,z] of officeBenches){
-  part(x,1,z-.62,3.22,.39,.07,finish.felt);
-  for(let dx of [-.83,.83]){
-   part(x+dx,1.1,z+.048,.91,.43,.018,finish.nearBlack);
-   part(x+dx,.867,z+.49,.65,.027,.20,finish.nearBlack);
-   part(x+dx+.43,.871,z+.48,.09,.04,.14,finish.veneer);
+  part(x,1.00,z,3.36,.52,.042,laminate);
+  for(const edge of [-1,0,1])part(x+edge*1.68,.97,z,.032,.46,1.42,laminate);
+  for(const dx of [-.84,.84])for(const side of [-1,1]){
+   const sx=x+dx,chairZ=z+side*1.18;
+   part(sx,.75,z+side*.385,1.65,.045,.73,laminate);
+   for(const leg of [-1,1])part(sx+leg*.74,.37,z+side*.66,.05,.73,.05,laminate);
+   part(sx,.86,z+side*.26,.045,.2,.045,finish.nearBlack);
+   part(sx,1.10,z+side*.26,.66,.38,.04,finish.nearBlack);
+   part(sx,.79,z+side*.56,.45,.023,.15,upholstery);
+   part(sx,.46,chairZ,.52,.12,.50,upholstery);
+   part(sx,.76,chairZ+side*.23,.5,.55,.075,upholstery,cube,side*.10);
+   part(sx,1.09,chairZ+side*.27,.30,.14,.075,upholstery);
+   part(sx,.23,chairZ,.075,.4,.075,finish.nearBlack);
+   for(let spoke=0;spoke<5;spoke++){
+    const a=spoke*2*Math.PI/5;
+    part(sx+.13*Math.sin(a),.07,chairZ+.13*Math.cos(a),.045,.045,.28,finish.nearBlack,cube,0,a);
+   }
+   for(const arm of [-1,1])part(sx+arm*.26,.62,chairZ,.045,.075,.28,upholstery);
   }
  }
  // A lounge at the east end, clear of existing desks, aisle and camera starts.
@@ -5399,24 +5428,6 @@ const interiorObstacles = [];
  for(const z of [-3.6,3.6])for(const x of [-9,0,9]){
   box(lidFit,x,underside-.015,z,3.6,.04,.18,slot).castShadow=false;
  }
- // Task-chair pedestal, arm brackets and display stems ground the close-up
- // view without changing the original workstation footprints.
- const bases=[],arms=[],matrix=new T.Object3D();
- function add(list,x,y,z,w,h,d){
-  matrix.position.set(x,y,z);matrix.scale.set(w,h,d);matrix.updateMatrix();list.push(matrix.matrix.clone());
- }
- for(const [x,z] of officeBenches)for(const offset of [-.83,.83]){
-  const cx=x+offset;
-  add(bases,cx,.23,z+1.15,.10,.42,.10);add(bases,cx,.055,z+1.15,.49,.05,.11);add(bases,cx,.055,z+1.15,.11,.05,.49);
-  add(arms,cx,.94,z-.052,.09,.19,.07);
-  for(const side of [-1,1]){
-   add(arms,cx+side*.3,.56,z+1.12,.035,.24,.035);
-   add(arms,cx+side*.3,.69,z+1.12,.055,.048,.30);
-  }
- }
- for(const [list,m] of [[bases,metal],[arms,dark]]){
-  const objects=new T.InstancedMesh(cube,m,list.length);list.forEach((v,i)=>objects.setMatrixAt(i,v));objects.castShadow=objects.receiveShadow=true;fit.add(objects);
- }
 }
 
 function walkable(x,z){
@@ -5433,7 +5444,7 @@ function walkable(x,z){
  if(Math.abs(l.x+18)<2.72&&Math.abs(l.z)<1.2)return false;
  if(Math.abs(l.x+18)<3.76&&Math.abs(Math.abs(l.z)-3)<.24)return false;
  for(const [deskX,deskZ] of officeBenches){
-  if(Math.abs(l.x-deskX)<1.95&&l.z>deskZ-1.02&&l.z<deskZ+1.73)return false;
+  if(Math.abs(l.x-deskX)<1.95&&Math.abs(l.z-deskZ)<1.69)return false;
  }
  return true;
 }
@@ -5599,7 +5610,7 @@ applyProject.onclick=async()=>{
 clearProject.onclick=async()=>{++installJob;clearInstalled();change('cut');projectStatus.textContent='시연 모델로 복귀했습니다.';try{await cacheProject('delete')}catch{projectStatus.textContent+=' 로컬 저장본 삭제를 확인하지 못했습니다.'}};
 showScope.onchange=()=>{cutProject();camera()};
 
-const reviewVersion='59a007fd48ac';
+const reviewVersion='573d30bc86a0';
 function readView(){
  return {presentation:atelierActive,note:reviewNote.value.trim().slice(0,500),v:reviewVersion,project:installation?.id||null,mode,eye:eye.toArray(),focus:focus.toArray(),yaw,pitch,radius,seated,time:time.value,date:date.value}
 }
