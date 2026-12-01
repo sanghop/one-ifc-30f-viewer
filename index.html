@@ -5194,7 +5194,7 @@ const daylightSolids = [];
   const g=layer.getContext('2d'),swatch=document.createElement('canvas');swatch.width=216;swatch.height=144;
   swatch.getContext('2d').drawImage(t.image,0,0,216,144);
   g.fillStyle=g.createPattern(swatch,'repeat');g.fillRect(0,0,tile.width,tile.height);
-  for(const [x,z,w,d] of [[-20.68,-3.04,6.18,6.08],[18.1,-4.1,8.8,6.9],[-21,-12.45,45.4,8.05],[26.3,-13.85,5.1,7.95],[-19,4.85,35.7,4.8],[-7.5,-3.9,15.1,8.2]])g.clearRect(X(x),Z(z),w*metre,d*metre);
+  for(const [x,z,w,d] of [[12.65,12.2,5.9,4.35],[-20.68,-3.04,6.18,6.08],[18.1,-4.1,8.8,6.9],[-21,-12.45,45.4,8.05],[26.3,-13.85,5.1,7.95],[-19,4.85,35.7,4.8],[-7.5,-3.9,15.1,8.2]])g.clearRect(X(x),Z(z),w*metre,d*metre);
   paint.save();paint.globalCompositeOperation='multiply';paint.globalAlpha=.62;paint.drawImage(layer,0,0);paint.restore();tex.needsUpdate=true;camera();
  });
  albedo.encoding=T.sRGBEncoding;
@@ -5447,18 +5447,13 @@ const daylightSolids = [];
   interiorObstacles.push([x,z,.72*size,.72*size]);
  }
  for(const [x,z,k] of [[24.8,-3.4,1.45],[-25.85,-5.1,1.15],[-25.85,4.55,1.08],[8,-2.6,1.18],[17.2,-10,1.32],[25.2,5.4,1.15]])plant(x,z,k);
- // Step the raised beds along the diagonal glazing, inside the floor polygon.
- for(let x=12.8;x<23;x+=.76){
-  const base=12,depth=windowEdge(x+.38,false)-.45-base;
-  if(depth<.65)continue;
-  part(x,.19,base+depth/2,.76,.38,depth,finish.veneer);
-  part(x,.40,base+depth/2,.74,.06,depth-.05,finish.leaf);
-  interiorObstacles.push([x,base+depth/2,.76,depth]);
-  for(let z=base+.38;z<base+depth-.2;z+=.8){
-   const k=.45+.42*random();
-   part(x,.53+k*.4,z,k,.50+k*.44,k,finish.lightLeaf,leafGeo,0,random()*3);
-  }
- }
+ // Flush woven rug in the deep end of the diagonal window bay.
+ carpet(12.65,12.2,5.9,4.35,'#998e7d');
+ sofa(15.25,13.05,0);
+ part(15.25,.22,14.69,.68,.38,.46,finish.veneer,cylinder);
+ part(15.25,.45,14.69,1.55,.08,.84,stone,cylinder);
+ interiorObstacles.push([15.25,14.69,1.55,.84]);
+ plant(18.04,15.72,1.08);
  for(const x of [-19.1,-17.1]){
   part(x,3.29,0,.018,.45,.018,finish.nearBlack);
   part(x,3.02,0,.75,.17,.75,finish.bronze,cylinder);
@@ -5667,7 +5662,7 @@ applyProject.onclick=async()=>{
 clearProject.onclick=async()=>{++installJob;clearInstalled();change('cut');projectStatus.textContent='시연 모델로 복귀했습니다.';try{await cacheProject('delete')}catch{projectStatus.textContent+=' 로컬 저장본 삭제를 확인하지 못했습니다.'}};
 showScope.onchange=()=>{cutProject();camera()};
 
-const reviewVersion='d6e7f6119b3a';
+const reviewVersion='6ced670f9acf';
 function readView(){
  return {presentation:atelierActive,note:reviewNote.value.trim().slice(0,500),v:reviewVersion,project:installation?.id||null,mode,eye:eye.toArray(),focus:focus.toArray(),yaw,pitch,radius,seated,time:time.value,date:date.value}
 }
