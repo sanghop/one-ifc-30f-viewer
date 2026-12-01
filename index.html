@@ -131,7 +131,7 @@ body #walk.kb-walk,body #move.kb-walk{position:fixed;inset:72px 14px auto auto;z
 <p>모델의 로컬 X·Z 외곽 사각형 안에서 시연 가구와 마감을 교체합니다. 기존 커튼월과 바닥은 존치합니다. 천장 메시 이름에 ‘천장’ 또는 ‘ceiling’을 넣으면 절단 시 숨깁니다.</p>
 <button type="button" id="applyProject">모델 적용</button> <button type="button" id="clearProject" disabled>시연 모델로 복귀</button> <label><input type="checkbox" id="showScope"> 교체 경계 표시</label>
 <p role="status" id="projectStatus">현재 30층은 시연 모델입니다.</p></details>
-<details><summary>검토 시점</summary><label>검토 의견 <input id="reviewNote" type="text" maxlength="500" placeholder="예: 창가 좌석 방향 검토"></label><button id="storeView">이 시점 기록</button> <button id="recall" disabled>기록한 장면 복귀</button><button id="exportView">검토 파일 저장</button><label>검토 파일 열기 <input id="importView" type="file" accept=".json"></label><small id="reviewMsg" role="status"></small></details><div class="controls"><input aria-label="서울 날짜" id="date" type="date" value="2026-11-30"><label for="time" id="clock"></label><input aria-label="한국 표준시 05시부터 20시까지" id="time" type="range" min="300" max="1200" step="5" value="1040"></div><small id="sunval"></small><label id="luminaireControl" hidden><input id="luminaireDetail" type="checkbox" checked> 공간별 조명과 가구 그림자</label><label><input type="checkbox" checked id="qualityRender"> 고품질 렌더</label><button id="loungeEye">라운지 눈높이</button> <button id="loungeView">라운지 보기</button> <button id="dayLux" hidden aria-pressed="false">자연광 조도 (lx)</button> <button id="filmButton" aria-pressed="false">광선 추적 렌더</button> <small id="filmStatus"></small><div id="sunPresets"><button id="firstLight">05시</button><button id="midday">정오</button><button id="dusk">늦은 오후</button><button id="night">20시</button></div><details><summary>자료 · 정확도</summary>LG트윈타워 두 동은 OSM 복합 건물 윤곽과 등재 높이 136 m를 적용했습니다. 더현대 서울의 39 m 지붕과 붉은 지지 구조, 트윈타워 연결부 높이는 시각화 가정입니다. 주변 고정 건물과 도로는 공통 기준면에 맞추고 하천 쪽에서 표고로 점진적으로 연결했습니다. One IFC 윤곽 위에 유리와 알루미늄 창틀을 표현했습니다. 창 분할과 재질은 시연값이며 서울 S-Map 화면은 외관 비교에 사용합니다. One IFC 높이 184.5 m. 30층 바닥은 시연용 +160 m로 설정했습니다. L 프로젝트의 사무실·회의실 배치는 설계 시안이며, 내부·외장 재질·층고는 예시입니다., 채광은 맑은 하늘의 직사광과 그림자를 표현합니다. 여의도와 양안 배경은 2024-11-12 Copernicus Sentinel-2 L2A 가시광 영상(원자료 약 10 m)입니다. 근거리 지표는 공개 지도 도로·수계·공원 윤곽을 우선하고 위성영상의 넓은 색 변화만 혼합합니다. 도로 폭은 등급별 추정값이며, 지형은 <a href="https://registry.opendata.aws/terrain-tiles/">공개 고도 타일</a>을 사용했습니다. IFC 세 동은 원본 윤곽·공식 높이와 대조했습니다. 한강 경계 연결과 고도 원본 5,589점을 검사했습니다. 약 40 m 이웃 격자의 높이 차 10 m 이상은 184곳 · 최대 28.58 m입니다. 표시용 지면은 주변 격자 중앙값으로 급등락을 완화하고 수면은 대표 높이로 정리했습니다. 교량 높이와 수위는 현장 미확인입니다. 주변 건물의 입면 부재·재질과 점등은 시각화용입니다. 공원 수목과 구름도 시연 표현입니다. 하늘 원본 © Poly Haven · Kloofendal 48d Partly Cloudy (Pure Sky), 목재 © Poly Haven · Wood Floor, CC0. IFC 인접 지면은 기존 모델 기준으로 평탄화했습니다. 원거리 건물 일부는 층수당 3.2 m로 환산했습니다. 높이가 없는 윤곽은 지면에 표시합니다. <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="https://www.ifcseoul.com/ko/IS_02_01.asp">IFC Seoul</a></details></section><aside id="luxPanel" hidden><strong>자연광 조도 · 마감 바닥면 ±0.00 m</strong><div id="luxLegend"></div><b id="luxStats"></b> <span id="luxPoint"></span><small id="luxSource"></small><details><summary>계산 조건 · 기상자료</summary><label>유리 가시광 투과율 <select id="luxVt"><option>40</option><option selected>60</option><option>80</option></select>%</label><p>여의도 태양 위치와 시간평균 일사량으로 추정합니다. 직달 95·산란 120 lm/W 가정, 균일 하늘 48방향, 창 상단·코어·주요 주변 고층 차폐를 반영합니다. 가구·코어 외 실내 칸막이·창틀·블라인드·실내 반사·전기조명·박명은 제외합니다. 바닥 계산 간격 0.20 m. 지점 사이는 조도값을 보간합니다. 현장 실측 및 인증 계산과 차이가 있습니다.</p><button id="luxSummer">저장된 하지 자료 · 2024.06.21 정오</button> <a href="https://open-meteo.com/en/docs/historical-weather-api">기상자료 출처</a></details></aside><p id="error" hidden>이 기기에서 3D 화면을 시작할 수 없습니다. 브라우저의 그래픽 가속 설정을 확인해 주세요.</p>
+<details><summary>검토 시점</summary><label>검토 의견 <input id="reviewNote" type="text" maxlength="500" placeholder="예: 창가 좌석 방향 검토"></label><button id="storeView">이 시점 기록</button> <button id="recall" disabled>기록한 장면 복귀</button><button id="exportView">검토 파일 저장</button><label>검토 파일 열기 <input id="importView" type="file" accept=".json"></label><small id="reviewMsg" role="status"></small></details><div class="controls"><input aria-label="서울 날짜" id="date" type="date" value="2026-11-30"><label for="time" id="clock"></label><input aria-label="한국 표준시 05시부터 20시까지" id="time" type="range" min="300" max="1200" step="5" value="1040"></div><small id="sunval"></small><label id="luminaireControl" hidden><input id="luminaireDetail" type="checkbox" checked> 공간별 조명과 가구 그림자</label><label><input type="checkbox" checked id="qualityRender"> 고품질 렌더</label><button id="loungeEye">라운지 눈높이</button> <button id="loungeView">라운지 보기</button> <button id="dayLux" hidden aria-pressed="false">자연광 조도 (lx)</button> <button id="filmButton" aria-pressed="false">광선 추적 렌더</button> <small id="filmStatus"></small><div id="sunPresets"><button id="firstLight">05시</button><button id="midday">정오</button><button id="dusk">늦은 오후</button><button id="night">20시</button></div><details><summary>자료 · 정확도</summary>LG트윈타워 두 동은 OSM 복합 건물 윤곽과 등재 높이 136 m를 적용했습니다. 더현대 서울의 39 m 지붕과 붉은 지지 구조, 트윈타워 연결부 높이는 시각화 가정입니다. 주변 고정 건물과 도로는 공통 기준면에 맞추고 하천 쪽에서 표고로 점진적으로 연결했습니다. One IFC 윤곽 위에 유리와 알루미늄 창틀을 표현했습니다. 창 분할과 재질은 시연값이며 서울 S-Map 화면은 외관 비교에 사용합니다. One IFC 높이 184.5 m. 30층 바닥은 시연용 +160 m로 설정했습니다. L 프로젝트의 사무실·회의실 배치는 설계 시안이며, 내부·외장 재질·층고는 예시입니다., 채광은 맑은 하늘의 직사광과 그림자를 표현합니다. 여의도와 양안 배경은 2024-11-12 Copernicus Sentinel-2 L2A 가시광 영상(원자료 약 10 m)입니다. 근거리 지표는 공개 지도 도로·수계·공원 윤곽을 우선하고 위성영상의 넓은 색 변화만 혼합합니다. 도로 폭은 등급별 추정값이며, 지형은 <a href="https://registry.opendata.aws/terrain-tiles/">공개 고도 타일</a>을 사용했습니다. IFC 세 동은 원본 윤곽·공식 높이와 대조했습니다. 한강 경계 연결과 고도 원본 5,589점을 검사했습니다. 약 40 m 이웃 격자의 높이 차 10 m 이상은 184곳 · 최대 28.58 m입니다. 표시용 지면은 주변 격자 중앙값으로 급등락을 완화하고 수면은 대표 높이로 정리했습니다. 교량 높이와 수위는 현장 미확인입니다. 주변 건물의 입면 부재·재질과 점등은 시각화용입니다. 공원 수목과 구름도 시연 표현입니다. 하늘 원본 © Poly Haven · Kloofendal 48d Partly Cloudy (Pure Sky), 목재 © Poly Haven · Wood Floor, CC0. IFC 인접 지면은 기존 모델 기준으로 평탄화했습니다. 원거리 건물 일부는 층수당 3.2 m로 환산했습니다. 높이가 없는 윤곽은 지면에 표시합니다. <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="https://www.ifcseoul.com/ko/IS_02_01.asp">IFC Seoul</a></details></section><aside id="luxPanel" hidden><strong>자연광 조도 · 마감 바닥면 ±0.00 m</strong><div id="luxLegend"></div><b id="luxStats"></b> <span id="luxPoint"></span><small id="luxSource"></small><details><summary>계산 조건 · 기상자료</summary><label>유리 가시광 투과율 <select id="luxVt"><option>40</option><option selected>60</option><option>80</option></select>%</label><p>여의도 태양 위치와 시간평균 일사량으로 추정합니다. 직달 95·산란 120 lm/W 가정, 균일 하늘 기준 바닥 48방향·수직면 32방향으로 계산합니다. 코어·불투명 벽·탕비 가구와 주변 고층의 차폐를 반영합니다. 유리 칸막이의 추가 감쇠·일반 집기·창틀·블라인드·실내 반사·전기조명·박명은 제외합니다. 바닥 계산 간격 0.20 m. 지점 사이는 조도값을 보간합니다. 현장 실측 및 인증 계산과 차이가 있습니다.</p><button id="luxSummer">저장된 하지 자료 · 2024.06.21 정오</button> <a href="https://open-meteo.com/en/docs/historical-weather-api">기상자료 출처</a></details></aside><p id="error" hidden>이 기기에서 3D 화면을 시작할 수 없습니다. 브라우저의 그래픽 가속 설정을 확인해 주세요.</p>
 <script>/*The MIT License
 
 Copyright © 2010-2023 three.js authors
@@ -5044,9 +5044,9 @@ const fit=sceneGroup();room.add(fit);fit.position.set(0,floorH+.16,0);fit.rotati
 box(fit,0,1.9,0,12,3.8,6,sand);for(let x of [-4,-1,2,5])box(fit,x,1.15,3.04,1.45,2.3,.07,metal);
 const officeBenches=[];
 for(const z of [-10.9,-6.6,7.1])for(const x of [-19,-13.4,-7.8,-2.2,3.4,9,14.6])officeBenches.push([x,z]);
-officeBenches.push([-24,-5.7],[-24,4.0],[21.3,-10.9],[21.3,-6.6]);
+officeBenches.push([21.3,-10.9],[21.3,-6.6]);
 const secondCore={x:11.8,z:0,w:6.8,d:5.8};
-for(let z of [-3,3]){box(fit,-18,1.45,z,7,2.9,.05,glass).castShadow=false;box(fit,-18,2.92,z,7,.08,.08,metal)}box(fit,-18,.75,0,4.8,.18,1.8,wood);
+for(let z of [-3,3]){box(fit,-17.59,1.45,z,6.18,2.9,.05,glass).castShadow=false;box(fit,-17.59,2.92,z,6.18,.08,.08,metal)}box(fit,-17.59,.75,0,4.1,.18,1.8,wood);
 for(let x of [-15,0,15])box(fit,x,3.68,6,3.2,.07,.12,light);
 for(let i=0;i<target.length;i++){const [x,n]=target[i],[xx,nn]=target[(i+1)%target.length],l=Math.hypot(xx-x,nn-n);const pane=box(room,(x+xx)/2,floorH+2.05,-(n+nn)/2,l,4.1,.065,glass);pane.rotation.y=-Math.atan2(n-nn,xx-x);pane.castShadow=false;for(let j=0;j<Math.ceil(l/2.8);j++){let f=j/Math.ceil(l/2.8);box(room,x+(xx-x)*f,floorH+2.07,-n-(nn-n)*f,.14,4.15,.14,metal)}}
 let mode='city',yaw=-.8,pitch=.40,radius=230,eye=V(0,0,0),focus=V(0,96,0),modeButtons={city,cut,inside};
@@ -5127,6 +5127,7 @@ const held=new Set();let walkFrame=0,lastStep=0;
 /* Concept fit-out, local metres. Entries in this list are the walkable envelope's
    interior exclusions [centre X, centre Z, width, depth], including chairs. */
 const interiorObstacles = [];
+const daylightSolids = [];
 {
  const finish = {
   timber:mat(0x70462e,{roughness:.43}), veneer:mat(0x422e25), oak:mat(0xab8055),
@@ -5173,7 +5174,7 @@ const interiorObstacles = [];
   for(let a=x+.08;a<x+w;a+=.23)region(a,z,.021,d,'rgba(226,220,202,.15)');
   for(let b=z+.08;b<z+d;b+=.22)region(x,b,w,.019,'rgba(35,40,37,.24)');
  }
- carpet(-21.9,-3.25,8,6.5,'#63615a');carpet(18.1,-4.1,8.8,6.9,'#817669');
+ carpet(-20.68,-3.04,6.18,6.08,'#63615a');carpet(18.1,-4.1,8.8,6.9,'#817669');
  carpet(-21,-12.45,45.4,8.05,'#646d68');carpet(-21,5.5,37.8,4.2,'#696e68');
  for(let z=-3.9;z<4;z+=.9)for(let x=-7.5;x<7.5;x+=1.8)
   region(x,z,1.785,.89,['#a89c88','#b5a894','#a79d8e'][Math.floor(random()*3)]);
@@ -5193,7 +5194,7 @@ const interiorObstacles = [];
   const g=layer.getContext('2d'),swatch=document.createElement('canvas');swatch.width=216;swatch.height=144;
   swatch.getContext('2d').drawImage(t.image,0,0,216,144);
   g.fillStyle=g.createPattern(swatch,'repeat');g.fillRect(0,0,tile.width,tile.height);
-  for(const [x,z,w,d] of [[-21.9,-3.25,8,6.5],[18.1,-4.1,8.8,6.9],[-21,-12.45,45.4,8.05],[26.3,-13.85,5.1,7.95],[-19,4.85,35.7,4.8],[-7.5,-3.9,15.1,8.2]])g.clearRect(X(x),Z(z),w*metre,d*metre);
+  for(const [x,z,w,d] of [[-20.68,-3.04,6.18,6.08],[18.1,-4.1,8.8,6.9],[-21,-12.45,45.4,8.05],[26.3,-13.85,5.1,7.95],[-19,4.85,35.7,4.8],[-7.5,-3.9,15.1,8.2]])g.clearRect(X(x),Z(z),w*metre,d*metre);
   paint.save();paint.globalCompositeOperation='multiply';paint.globalAlpha=.62;paint.drawImage(layer,0,0);paint.restore();tex.needsUpdate=true;camera();
  });
  albedo.encoding=T.sRGBEncoding;
@@ -5217,6 +5218,7 @@ const interiorObstacles = [];
   return northSide?Math.min(...intersections):Math.max(...intersections);
  }
  function divider(x,z,w,d,glazed){
+  if(!glazed)daylightSolids.push({x,z,w,d,h:3.04});
   if(glazed){
    part(x,1.5,z,w,2.9,d,finish.glass);
    for(const y of [.09,2.98])part(x,y,z,w+.02,.10,d+.02,finish.bronze);
@@ -5288,11 +5290,33 @@ const interiorObstacles = [];
   part(cx+dx,1.15,cd/2+.09,.025,2.3,.025,finish.nearBlack);
  }
  interiorObstacles.push([cx,cz,cw,cd]);
- part(18.3,.51,4.9,4.1,1.02,.9,finish.veneer);
- part(18.3,1.055,4.9,4.18,.07,.98,finish.ivory);
- part(16.65,.51,5.52,.8,1.02,1.22,finish.veneer);
- part(18.75,1.23,4.93,.60,.32,.07,finish.nearBlack);
- interiorObstacles.push([18.3,4.9,4.18,1.0],[16.65,5.52,.8,1.22]);
+ // Keep the north–south passage between the lounge and lift lobby clear.
+ carpet(15.45,-4.5,2.45,15.6,'#aaa49a');
+ carpet(18.15,-4.1,8.3,12.9,'#8c8276');
+ part(21.6,.51,6.7,3.2,1.02,.82,finish.veneer);
+ part(21.6,1.055,6.7,3.28,.07,.9,finish.ivory);
+ interiorObstacles.push([21.6,6.7,3.28,.90]);
+ // Raised U-shaped millwork, open to the core side, with two through-aisles.
+ function pantryUnit(x,z,w,d,h,m){
+  part(x,h/2,z,w,h,d,m);
+  daylightSolids.push({x,z,w,d,h});
+  interiorObstacles.push([x,z,w,d]);
+ }
+ pantryUnit(-11.3,0,.72,5.7,1.22,finish.veneer);
+ for(const z of [-2.5,2.5]){
+  pantryUnit(-10.05,z,1.78,.7,.89,finish.timber);
+  part(-10.05,.92,z,1.8,.06,.72,finish.ivory);
+ }
+ pantryUnit(-10.52,1.75,.82,.78,1.91,finish.nearBlack);
+ for(const [y,h] of [[.41,.72],[1.34,1.02]])part(-10.095,y,1.75,.04,h,.73,finish.felt);
+ part(-10.06,1.15,1.46,.042,.44,.032,finish.bronze);
+ part(-10.42,.96,-2.5,.66,.025,.43,finish.bronze);
+ part(-10.42,.975,-2.5,.54,.012,.31,finish.nearBlack);
+ part(-10.42,1.105,-2.76,.03,.30,.03,finish.bronze);
+ part(-10.42,1.24,-2.67,.03,.03,.19,finish.bronze);
+ part(-9.54,1.09,-2.52,.18,.28,.18,finish.ivory,cylinder);
+ part(-9.54,1.24,-2.52,.15,.032,.15,finish.nearBlack,cylinder);
+ part(-9.42,1.1,-2.52,.055,.15,.045,finish.nearBlack);
  // Compact four-person room at the far corner beside the private offices.
  const farX=-26.65,sharedX=-23,entryZ=11.65;
  sideWall(farX,entryZ,windowEdge(farX,false)-.12);
@@ -5314,15 +5338,16 @@ const interiorObstacles = [];
  }
  // Conference suite. Use the existing side glass, add its transoms and
  // structure. The short wall's door gap remains accessible on both sides.
- for(const z of [-3,3])for(const x of [-21.5,-19.75,-18,-16.25,-14.5]){
+ for(const z of [-3,3])for(const x of [-20.68,-19.135,-17.59,-16.045,-14.5]){
   part(x,1.47,z,.052,2.94,.055,finish.bronze);
  }
- for(const z of [-3,3])part(-18,.12,z,7,.15,.08,finish.bronze);
- part(-21.5,1.47,0,.1,2.94,5.98,finish.veneer);
- interiorObstacles.push([-21.5,0,.16,6]);
- for(let z=-2.9;z<3;z+=.23)part(-21.43,1.47,z,.055,2.82,.16,finish.timber);
- part(-21.37,1.68,0,.07,1.15,2.4,finish.nearBlack);
- for(let x of [-19.7,-18.55,-17.4,-16.25])for(let z of [-1.42,1.42]){
+ for(const z of [-3,3])part(-17.59,.12,z,6.18,.15,.08,finish.bronze);
+ part(-20.68,1.47,0,.1,2.94,5.98,finish.veneer);
+ daylightSolids.push({x:-20.68,z:0,w:.16,d:6,h:2.94});
+ interiorObstacles.push([-20.68,0,.16,6]);
+ for(let z=-2.9;z<3;z+=.23)part(-20.61,1.47,z,.055,2.82,.16,finish.timber);
+ part(-20.55,1.68,0,.07,1.15,2.4,finish.nearBlack);
+ for(let x of [-19.12,-18.10,-17.08,-16.06])for(let z of [-1.42,1.42]){
   part(x,.45,z,.58,.16,.57,finish.fabric);part(x,.72,z+Math.sign(z)*.23,.56,.5,.12,finish.fabric);
   part(x,.21,z,.11,.41,.11,finish.nearBlack);part(x,.075,z,.51,.05,.46,finish.bronze);
   interiorObstacles.push([x,z,.62,.68]);
@@ -5369,6 +5394,26 @@ const interiorObstacles = [];
   for(const sign of [-1,1])part(x+(alongX?sign*1.50:0),.62,z+(alongX?0:sign*1.50),alongX?.17:.94,.50,alongX?.94:.17,finish.ivory,cushion);
   interiorObstacles.push([x,z,w,d]);
  }
+ // Each window bay seats four around an oval stone table on a woven rug.
+ const moss=mat(0x758579,{roughness:.93}),stone=mat(0xd8c7ac,{roughness:.48});
+ for(const z of [-5.7,4]){
+  const x=-24;
+  carpet(x-1.7,z-2.18,3.4,4.36,'#968c7a');
+  for(const side of [-1,1]){
+   const sz=z+side*1.37;
+   part(x,.23,sz,2.23,.22,.82,finish.veneer,cushion);
+   for(const offset of [-.5,.5]){
+    part(x+offset,.44,sz,.98,.24,.78,moss,cushion);
+    part(x+offset,.74,sz+side*.34,1.03,.62,.22,moss,cushion,side*.09);
+   }
+   for(const end of [-1,1])part(x+end*1.07,.57,sz,.18,.42,.87,moss,cushion);
+   interiorObstacles.push([x,sz,2.32,.96]);
+  }
+  part(x,.235,z,.64,.42,.4,finish.veneer,cylinder);
+  part(x,.473,z,1.42,.08,.75,stone,cylinder);
+  part(x+.28,.536,z,.23,.042,.17,finish.paper);
+  interiorObstacles.push([x,z,1.42,.75]);
+ }
  sofa(21,-2.75,0);sofa(24,-.35,1);
  for(const x of [20.3,21.7])part(x,.81,-3.04,1.32,.53,.23,linen,cushion,-.13,0,0);
  for(const z of [-1.07,.37])part(24.28,.81,z,.25,.50,1.31,linen,cushion,0,0,-.12);
@@ -5401,7 +5446,19 @@ const interiorObstacles = [];
   }
   interiorObstacles.push([x,z,.72*size,.72*size]);
  }
- for(const [x,z,k] of [[24.8,-3.4,1.45],[-22.8,-3.9,1.12],[-12,2.4,1],[8,-2.6,1.18],[17.2,-10,1.32],[18.5,8.4,.95]])plant(x,z,k);
+ for(const [x,z,k] of [[24.8,-3.4,1.45],[-25.85,-5.1,1.15],[-25.85,4.55,1.08],[8,-2.6,1.18],[17.2,-10,1.32],[25.2,5.4,1.15]])plant(x,z,k);
+ // Step the raised beds along the diagonal glazing, inside the floor polygon.
+ for(let x=12.8;x<23;x+=.76){
+  const base=12,depth=windowEdge(x+.38,false)-.45-base;
+  if(depth<.65)continue;
+  part(x,.19,base+depth/2,.76,.38,depth,finish.veneer);
+  part(x,.40,base+depth/2,.74,.06,depth-.05,finish.leaf);
+  interiorObstacles.push([x,base+depth/2,.76,depth]);
+  for(let z=base+.38;z<base+depth-.2;z+=.8){
+   const k=.45+.42*random();
+   part(x,.53+k*.4,z,k,.50+k*.44,k,finish.lightLeaf,leafGeo,0,random()*3);
+  }
+ }
  for(const x of [-19.1,-17.1]){
   part(x,3.29,0,.018,.45,.018,finish.nearBlack);
   part(x,3.02,0,.75,.17,.75,finish.bronze,cylinder);
@@ -5441,8 +5498,8 @@ function walkable(x,z){
  if(!within)return false;if(scopeAt(x,z))return projectWalkable(x,z);
  const l=fit.worldToLocal(V(x,eye.y,z));if(interiorObstacles.some(([cx,cz,w,d])=>Math.abs(l.x-cx)<w/2+.24&&Math.abs(l.z-cz)<d/2+.24))return false;
  if(Math.abs(l.x)<6.28&&Math.abs(l.z)<3.34)return false;
- if(Math.abs(l.x+18)<2.72&&Math.abs(l.z)<1.2)return false;
- if(Math.abs(l.x+18)<3.76&&Math.abs(Math.abs(l.z)-3)<.24)return false;
+ if(Math.abs(l.x+17.59)<2.35&&Math.abs(l.z)<1.2)return false;
+ if(Math.abs(l.x+17.59)<3.35&&Math.abs(Math.abs(l.z)-3)<.24)return false;
  for(const [deskX,deskZ] of officeBenches){
   if(Math.abs(l.x-deskX)<1.95&&Math.abs(l.z-deskZ)<1.69)return false;
  }
@@ -5610,7 +5667,7 @@ applyProject.onclick=async()=>{
 clearProject.onclick=async()=>{++installJob;clearInstalled();change('cut');projectStatus.textContent='시연 모델로 복귀했습니다.';try{await cacheProject('delete')}catch{projectStatus.textContent+=' 로컬 저장본 삭제를 확인하지 못했습니다.'}};
 showScope.onchange=()=>{cutProject();camera()};
 
-const reviewVersion='573d30bc86a0';
+const reviewVersion='d6e7f6119b3a';
 function readView(){
  return {presentation:atelierActive,note:reviewNote.value.trim().slice(0,500),v:reviewVersion,project:installation?.id||null,mode,eye:eye.toArray(),focus:focus.toArray(),yaw,pitch,radius,seated,time:time.value,date:date.value}
 }
@@ -15388,12 +15445,21 @@ function prepareLux(){
  }
  const towers=buildings.filter(([name,h])=>name!=='One IFC'&&h>luxHeight).map(([,h,p])=>({rise:h-luxHeight,edges:luxEdges(p.map(([x,n])=>[x,-n]))}));
  const head=floorH+4.1-luxHeight;
- function opening(x,z,dx,dz){
+ const solids=activeSite.id==='one-ifc'&&typeof daylightSolids!=='undefined'?daylightSolids:[];
+ const boxes=solids.map(({x,z,w,d,h})=>({h,edges:luxEdges([[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>{
+  const p=fit.localToWorld(V(x+i*w/2,0,z+j*d/2));return [p.x,p.z];
+ }))}));
+ function opening(x,z,dx,dz,height=0){
   const exit=luxHit(x,z,dx,dz,walls);
   if(!Number.isFinite(exit)||cores.some(edges=>luxHit(x,z,dx,dz,edges)<exit))return [0,0];
   let skyline=0;
-  for(const tower of towers){const d=luxHit(x,z,dx,dz,tower.edges);if(d>exit)skyline=Math.max(skyline,tower.rise/d)}
-  return [skyline,head/exit];
+  for(const box of boxes){
+   if(box.h<=height)continue;
+   const dist=luxHit(x,z,dx,dz,box.edges);
+   if(dist<exit)skyline=Math.max(skyline,(box.h-height)/dist);
+  }
+  for(const tower of towers){const d=luxHit(x,z,dx,dz,tower.edges);if(d>exit)skyline=Math.max(skyline,(tower.rise-height)/d)}
+  return [skyline,Math.max(0,head-height)/exit];
  }
  const minX=Math.min(...outline.map(p=>p[0])),minZ=Math.min(...outline.map(p=>p[1]));
  const w=Math.ceil((Math.max(...outline.map(p=>p[0]))-minX)/cell),h=Math.ceil((Math.max(...outline.map(p=>p[1]))-minZ)/cell);
@@ -15456,13 +15522,47 @@ function prepareLux(){
  for(const p of points){source[p.index]=p.index;queue[tail++]=p.index}
  function extend(i,from){if(source[i]===-1){source[i]=source[from];queue[tail++]=i}}
  for(let k=0;k<tail;k++){const j=queue[k];if(j%w)extend(j-1,j);if(j%w<w-1)extend(j+1,j);if(j>=w)extend(j-w,j);if(j+w<w*h)extend(j+w,j)}
- luxGrid={half,minX,minZ,w,h,rgba,texture,opening,points,lookup,source,walls,core,cores};luxMesh.visible=false;
+ luxGrid={half,minX,minZ,w,h,rgba,texture,opening,points,lookup,source,walls,core,cores};
+ if(solids.length)luxGrid.surfaces=buildLuxSurfaces([...solids,{x:0,z:0,w:12.3,d:6.30,h:3.8},{...secondCore,w:secondCore.w+.18,d:secondCore.d+.24,h:3.9}],opening);luxMesh.visible=false;
+}
+// Integrate visible sky against each vertical face normal. Heights are above finished floor.
+function buildLuxSurfaces(solids,opening){
+ const positions=[],indices=[],samples=[];
+ for(const {x,z,w,d,h} of solids)for(const [nx,nz] of [[1,0],[-1,0],[0,1],[0,-1]]){
+  const span=nx?d:w,cols=Math.ceil(span/.5),rows=Math.ceil(h/.5),base=samples.length;
+  const normal=V(nx,0,nz).transformDirection(fit.matrixWorld);
+  for(let j=0;j<=rows;j++)for(let i=0;i<=cols;i++){
+   const t=(i/cols-.5)*span,y=.015+(h-.03)*j/rows;
+   const p=fit.localToWorld(V(x+nx*(w/2+.025)+nz*t,y,z+nz*(d/2+.025)-nx*t));
+   positions.push(p.x,p.y,p.z);
+   let sky=0;
+   const integral=v=>{const e=Math.atan(v);return .5*e+.25*Math.sin(2*e)};
+   for(let k=0;k<32;k++){
+    const a=(k+.5)*2*Math.PI/32,dx=Math.sin(a),dz=Math.cos(a),cosine=dx*normal.x+dz*normal.z;
+    if(cosine<=0)continue;
+    const [lo,hi]=opening(p.x,p.z,dx,dz,y);
+    sky+=cosine*Math.max(0,integral(hi)-integral(lo))*2/32;
+   }
+   samples.push({x:p.x,z:p.z,y,nx:normal.x,nz:normal.z,sky});
+   if(i<cols&&j<rows){const n=base+j*(cols+1)+i;indices.push(n,n+1,n+cols+1,n+1,n+cols+2,n+cols+1)}
+  }
+ }
+ const geometry=new T.BufferGeometry();
+ geometry.setAttribute('position',new T.Float32BufferAttribute(positions,3));geometry.setIndex(indices);
+ geometry.setAttribute('level',new T.Float32BufferAttribute(new Float32Array(samples.length),1));
+ const material=new T.ShaderMaterial({side:T.DoubleSide,uniforms:{palette:luxMesh.material.uniforms.palette},
+ vertexShader:'attribute float level;varying float lx;void main(){lx=level;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:`uniform vec3 palette[7];varying float lx;void main(){vec3 c=palette[0];
+ ${luxBands.slice(1).map((hi,i)=>`c=mix(c,palette[${i+1}],clamp((lx-${luxBands[i]}.)/${hi-luxBands[i]}.,0.,1.));`).join('')}
+ gl_FragColor=vec4(c,1.);}`});
+ const mesh=new T.Mesh(geometry,material);mesh.visible=false;scene.add(mesh);return {mesh,samples};
 }
 function luxUpdate(){
  luxButton.hidden=mode==='city'||!!installation;
  if(luxButton.hidden)luxActive=false;
  luxPanel.hidden=!luxActive;luxButton.setAttribute('aria-pressed',String(luxActive));
  if(luxMesh)luxMesh.visible=false;
+ if(luxGrid?.surfaces)luxGrid.surfaces.mesh.visible=false;
  if(!luxActive)return;
  const day=date.value;if(!day)return;
  prepareLux();const cached=luxDays.get(day);
@@ -15503,6 +15603,15 @@ function luxUpdate(){
   }
   half.texture.needsUpdate=true;
  }
+ if(luxGrid.surfaces){
+  const {mesh,samples}=luxGrid.surfaces,attr=mesh.geometry.attributes.level;
+  samples.forEach((p,i)=>{
+   const cosine=Math.max(0,(p.nx*dx+p.nz*dz)*Math.cos(e));
+   const [lo,hi]=luxGrid.opening(p.x,p.z,dx,dz,p.y);
+   attr.setX(i,alt>0?trans*(dhi*120*p.sky+(slope>lo&&slope<hi?dni*95*cosine:0)):0);
+  });
+  attr.needsUpdate=true;mesh.visible=true;
+ }
  luxGrid.texture.needsUpdate=true;luxMesh.visible=true;
  luxStats.textContent=(gridMode?'격자 평균 ':'계산면 ')+Math.round(min).toLocaleString()+'–'+Math.round(max).toLocaleString()+' lx';
  luxSource.textContent=cached.source+' · '+hour+'시까지 1시간 평균 · 직달법선 '+dni+' / 산란수평 '+dhi+' W/m²';
@@ -15539,7 +15648,15 @@ function showLuxPoint(p){
 function inspectLux(e){
  if(!luxMesh?.visible)return;
  const r=new T.Raycaster();r.setFromCamera({x:e.clientX/innerWidth*2-1,y:1-e.clientY/innerHeight*2},cam);
- const p=r.ray.intersectPlane(new T.Plane(V(0,1,0),-luxHeight),V());if(p)showLuxPoint(p);
+ const p=r.ray.intersectPlane(new T.Plane(V(0,1,0),-luxHeight),V());
+ const mesh=luxGrid.surfaces?.mesh,hit=mesh&&r.intersectObject(mesh)[0];
+ if(hit&&(!p||hit.distance<r.ray.origin.distanceTo(p))){
+  const g=mesh.geometry,pos=g.attributes.position,{a,b,c}=hit.face;
+  const weights=T.Triangle.getBarycoord(hit.point,V().fromBufferAttribute(pos,a),V().fromBufferAttribute(pos,b),V().fromBufferAttribute(pos,c),V());
+  const levels=g.attributes.level;
+  luxReading=null;luxPoint.textContent='수직면 추정 조도 '+Math.round(weights.x*levels.getX(a)+weights.y*levels.getX(b)+weights.z*levels.getX(c)).toLocaleString()+' lx';return;
+ }
+ if(p)showLuxPoint(p);
 }
 luxButton.onclick=()=>{luxActive=!luxActive;filmActive=false;luxDay='';luxUpdate();camera()};
 document.querySelector('#luxSummer').onclick=()=>{date.value='2024-06-21';time.value=720;lighting()};
